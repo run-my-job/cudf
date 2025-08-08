@@ -29,14 +29,15 @@ env:
 
 jobs:
   Label-Issue:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     permissions:
       issues: write
     if: github.event_name == 'issues'
     steps:
       - name: add-external-labels
         # Only run if the issue author is not part of RAPIDS
-        if: ${{ ! contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.issue.author_association)}}
+        if: ${{ ! contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), 
+          github.event.issue.author_association)}}
         run: |
           echo ${{ github.event.issue.author_association }}
           issue_url=${{ github.event.issue.html_url }}
@@ -44,7 +45,7 @@ jobs:
         continue-on-error: true
 
   Label-PR:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     permissions:
       pull-requests: write
       issues: write
@@ -52,9 +53,10 @@ jobs:
     steps:
       - name: add-external-labels
         # Only run if the issue author is not part of RAPIDS
-        if: ${{ ! contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.pull_request.author_association)}}
+        if: ${{ ! contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), 
+          github.event.pull_request.author_association)}}
         run: |
-            echo ${{ github.event.pull_request.author_association }}
-            pr_url=${{ github.event.pull_request.html_url }}
-            gh issue edit ${pr_url} --add-label "External"
+          echo ${{ github.event.pull_request.author_association }}
+          pr_url=${{ github.event.pull_request.html_url }}
+          gh issue edit ${pr_url} --add-label "External"
         continue-on-error: true

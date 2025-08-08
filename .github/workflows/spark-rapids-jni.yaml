@@ -1,11 +1,11 @@
 name: spark-rapids-jni
 
 on:
-  workflow_call:
+  workflow_call: null
 
 jobs:
   spark-rapids-jni-build:
-    runs-on: linux-amd64-cpu8
+    runs-on: puzl-ubuntu-latest
     container:
       image: rapidsai/ci-spark-rapids-jni:rockylinux8-cuda12.8.0
     steps:
